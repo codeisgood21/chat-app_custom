@@ -6,15 +6,18 @@ const router = require("./routes/index");
 const cookiesParser = require("cookie-parser");
 const { app, server } = require("./socket/index");
 
+//middleware -> everytime the requests gets checked by any routing function that is a middleware
 // const app = express()
 app.use(
+  //Only allow requests from this specific frontend URL ,and allow it to include cookies and authorization headers 
   cors({
     origin: process.env.FRONTEND_URL,
     credentials: true,
   })
 );
-app.use(express.json());
-app.use(cookiesParser());
+//these are middlewares
+app.use(express.json()); // json type data ko accesseble type form me convert krdeta hai 
+app.use(cookiesParser());// cookies ko accesible form me convert krna 
 
 const PORT = process.env.PORT || 8080;
 
