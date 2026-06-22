@@ -6,7 +6,7 @@ const router = require("./routes/index");
 const cookiesParser = require("cookie-parser");
 const { app, server } = require("./socket/index");
 
-//middleware -> everytime the requests gets checked by any routing function that is a middleware
+//middlewares -> functions between just after receiving the requests and response
 // const app = express()
 app.use(
   //Only allow requests from this specific frontend URL ,and allow it to include cookies and authorization headers 
